@@ -129,6 +129,85 @@ export interface MockUser {
   permissions: string[];
 }
 
+// ─── Compensation ─────────────────────────────────────────────
+export interface SalaryBand {
+  level: EmployeeLevel;
+  role?: EmployeeRole;
+  branchCode: 'HO' | 'CS1' | 'CS2';
+  baseSalaryMin: number; // VND/month (millions)
+  baseSalaryMax: number;
+  bonusPoolPct: number;  // % of base eligible for bonus
+}
+
+export interface CompensationRecord {
+  employeeCode: string;
+  baseSalary: number;   // VND/month (millions)
+  bonus: number;        // VND/month equivalent
+  allowance: number;
+  totalCompensation: number;
+  bonusTier: 'none' | 'partial' | 'standard' | 'accelerator';
+  kpiScore: number;     // 0–100
+  performanceStatus: 'at-risk' | 'developing' | 'meets' | 'exceeds' | 'outstanding';
+}
+
+export interface BonusSimulatorInput {
+  roleType: 'Doctor' | 'Sales' | 'Marketing' | 'Patient Care' | 'Branch Manager' | 'Operations Manager' | 'Finance' | 'HR' | 'Technology' | 'Legal';
+  branchCode: 'HO' | 'CS1' | 'CS2';
+  revenueTarget: number;
+  revenueActual: number;
+  conversionRate: number;
+  kpiCompletionPct: number;
+  patientSatisfactionScore: number;
+  bonusRatePct: number;
+}
+
+export interface BonusSimulatorResult {
+  targetCompletionPct: number;
+  estimatedBonus: number;
+  bonusTier: 'none' | 'partial' | 'standard' | 'accelerator';
+  performanceStatus: 'at-risk' | 'developing' | 'meets' | 'exceeds' | 'outstanding';
+  riskWarning?: string;
+  recommendation: string;
+}
+
+// ─── Reports ──────────────────────────────────────────────────
+export type ReportStatus = 'ready' | 'partial' | 'coming-soon';
+export type ReportCategory =
+  | 'executive'
+  | 'finance'
+  | 'crm'
+  | 'operations'
+  | 'hr'
+  | 'marketing';
+
+export interface ReportCard {
+  id: string;
+  title: string;
+  description: string;
+  category: ReportCategory;
+  lastUpdated: string;
+  sourceData: string[];
+  status: ReportStatus;
+  icon: string;
+}
+
+// ─── Nav ──────────────────────────────────────────────────────
+export interface NavItem {
+  href: string;
+  label: string;
+  icon: string;
+  status?: 'active' | 'coming-soon';
+  allowedRoles?: EmployeeRole[];
+}
+
+export interface NavGroup {
+  id: string;
+  label: string;
+  icon: string;
+  items: NavItem[];
+  defaultOpen?: boolean;
+}
+
 // ─── Utility types ────────────────────────────────────────────
 export type BranchCode = 'HO' | 'CS1' | 'CS2';
 
